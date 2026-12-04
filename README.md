@@ -30,6 +30,7 @@ MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
 
 ## Verification (done 4 Dec 2026, before submit)
 
+- makefun anchor `150081e3d0eaf459cb3bc7a7f5343b9c4ef6e7af`, drand round 34527113 (init 4 Dec 2026).
 - `entry.png`: 1024×1024, RGB, 559,843 bytes (under the 1 MiB limit), valid PNG.
 - Determinism: `main.ts` run twice to two output dirs — both outputs byte-identical to the committed `entry.png` (md5 `381f6cb8f4c461712570c4399aa037f4`).
 - Visual check: masthead "THE WORLD TODAY" and date "Thursday, 3 December 2026" prominent; hero illustration of Warren Buffett at the Omaha headquarters; all six stories legible, no overflow, no garbled text.
