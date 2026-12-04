@@ -1,11 +1,10 @@
-import { copyFileSync, mkdirSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+// news-image-20261203 entrypoint: place the finished poster in the output dir.
+import { copyFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const here = dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "output";
-mkdirSync(outDir, { recursive: true });
-const src = join(here, "entry.png");
-const dst = join(outDir, "entry.png");
-copyFileSync(src, dst);
-console.log(`wrote ${dst}`);
+const root = dirname(fileURLToPath(import.meta.url));
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? 'output';
+mkdirSync(out, { recursive: true });
+copyFileSync(join(root, 'entry.png'), join(out, 'entry.png'));
+console.log('wrote', join(out, 'entry.png'));
